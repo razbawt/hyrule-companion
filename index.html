@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗡️ Hyrule Companion - The Legend of Zelda: Tears of the Kingdom</title>
+    <meta name="description" content="The ultimate companion for Zelda: Tears of the Kingdom. Interactive maps, Fuse combinations, build sharing, recipes, and more!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗡️</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="triforce">▲</span>
+                <span class="nav-title">Hyrule Companion</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#fuse" class="nav-link">Fuse Calculator</a></li>
+                <li><a href="#shrines" class="nav-link">Shrines</a></li>
+                <li><a href="#builds" class="nav-link">Builds</a></li>
+                <li><a href="#recipes" class="nav-link">Recipes</a></li>
+                <li><a href="#materials" class="nav-link">Materials</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-islands"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">Hyrule Companion</span>
+                    <span class="title-sub">For Tears of the Kingdom</span>
+                </h1>
+                <p class="hero-description">
+                    Master the skies, depths, and surface of Hyrule with the ultimate companion guide. 
+                    Track shrines, discover fuse combinations, share epic builds, and become the hero Hyrule needs.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('fuse')">
+                        <i class="fas fa-hammer"></i>
+                        Start Fusing
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('shrines')">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Find Shrines
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Dashboard -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon shrine-icon">⭐</div>
+                    <div class="stat-number" id="shrine-count">152</div>
+                    <div class="stat-label">Shrines Discovered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon fuse-icon">🔨</div>
+                    <div class="stat-number" id="fuse-combinations">1,247</div>
+                    <div class="stat-label">Fuse Combinations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon build-icon">⚙️</div>
+                    <div class="stat-number" id="community-builds">834</div>
+                    <div class="stat-label">Community Builds</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon recipe-icon">🍳</div>
+                    <div class="stat-number" id="recipe-count">228</div>
+                    <div class="stat-label">Cooking Recipes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fuse Calculator Section -->
+    <section id="fuse" class="section fuse-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🔨 Fuse Combination Calculator</h2>
+                <p class="section-subtitle">Discover powerful weapon and shield combinations</p>
+            </div>
+            
+            <div class="fuse-calculator">
+                <div class="fuse-inputs">
+                    <div class="fuse-input-group">
+                        <label>Base Weapon/Shield</label>
+                        <select id="base-item" class="fuse-select">
+                            <option value="">Select base item...</option>
+                            <option value="master-sword">Master Sword</option>
+                            <option value="royal-broadsword">Royal Broadsword</option>
+                            <option value="traveler-sword">Traveler's Sword</option>
+                            <option value="knight-sword">Knight's Sword</option>
+                            <option value="hylian-shield">Hylian Shield</option>
+                            <option value="pot-lid">Pot Lid</option>
+                        </select>
+                    </div>
+                    <div class="fuse-connector">+</div>
+                    <div class="fuse-input-group">
+                        <label>Fuse Material</label>
+                        <select id="fuse-material" class="fuse-select">
+                            <option value="">Select material...</option>
+                            <option value="silver-lynel-horn">Silver Lynel Horn</option>
+                            <option value="bomb-flower">Bomb Flower</option>
+                            <option value="muddle-bud">Muddle Bud</option>
+                            <option value="keese-eyeball">Keese Eyeball</option>
+                            <option value="chu-chu-jelly">Chu Chu Jelly</option>
+                            <option value="spiky-shield">Spiky Shield</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary fuse-btn" onclick="calculateFuse()">
+                    <i class="fas fa-magic"></i>
+                    Calculate Fusion
+                </button>
+                
+                <div id="fuse-result" class="fuse-result" style="display: none;">
+                    <div class="result-header">
+                        <h3>Fusion Result</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="result-stats">
+                            <div class="stat">
+                                <span class="stat-name">Attack Power:</span>
+                                <span class="stat-value" id="attack-power">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-name">Special Effect:</span>
+                                <span class="stat-value" id="special-effect">None</span>
+                            </div>
+                        </div>
+                        <div class="result-description" id="result-description"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shrine Tracker Section -->
+    <section id="shrines" class="section shrine-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">⭐ Shrine Tracker</h2>
+                <p class="section-subtitle">Track your progress across all 152 shrines in Hyrule</p>
+            </div>
+            
+            <div class="shrine-tracker">
+                <div class="shrine-filters">
+                    <select id="region-filter" class="filter-select">
+                        <option value="all">All Regions</option>
+                        <option value="sky">Sky Islands</option>
+                        <option value="surface">Surface</option>
+                        <option value="depths">The Depths</option>
+                    </select>
+                    <select id="completion-filter" class="filter-select">
+                        <option value="all">All Shrines</option>
+                        <option value="completed">Completed</option>
+                        <option value="uncompleted">Not Completed</option>
+                    </select>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="shrine-progress" style="width: 0%"></div>
+                        <span class="progress-text">0/152 Complete</span>
+                    </div>
+                </div>
+                
+                <div class="shrine-grid" id="shrine-grid">
+                    <!-- Shrines will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build Gallery Section -->
+    <section id="builds" class="section builds-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">⚙️ Ultrahand Build Gallery</h2>
+                <p class="section-subtitle">Share and discover amazing community creations</p>
+            </div>
+            
+            <div class="build-controls">
+                <div class="build-filters">
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="weapons">Weapons</option>
+                        <option value="contraptions">Contraptions</option>
+                        <option value="art">Art & Decoration</option>
+                    </select>
+                    <select id="popularity-filter" class="filter-select">
+                        <option value="popular">Most Popular</option>
+                        <option value="recent">Most Recent</option>
+                        <option value="rated">Highest Rated</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="showSubmitBuild()">
+                    <i class="fas fa-plus"></i>
+                    Submit Build
+                </button>
+            </div>
+            
+            <div class="builds-grid" id="builds-grid">
+                <!-- Builds will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes" class="section recipes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🍳 Cooking Recipes</h2>
+                <p class="section-subtitle">Master the art of cooking with complete recipe database</p>
+            </div>
+            
+            <div class="recipe-search">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="recipe-search" placeholder="Search recipes by name or ingredient...">
+                </div>
+                <div class="recipe-filters">
+                    <select id="effect-filter" class="filter-select">
+                        <option value="all">All Effects</option>
+                        <option value="attack">Attack Up</option>
+                        <option value="defense">Defense Up</option>
+                        <option value="speed">Speed Up</option>
+                        <option value="stealth">Stealth Up</option>
+                        <option value="cold">Cold Resistance</option>
+                        <option value="heat">Heat Resistance</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="recipes-grid" id="recipes-grid">
+                <!-- Recipes will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Tracker Section -->
+    <section id="materials" class="section materials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📦 Materials Inventory</h2>
+                <p class="section-subtitle">Keep track of your materials and their locations</p>
+            </div>
+            
+            <div class="materials-tracker">
+                <div class="materials-search">
+                    <input type="text" id="materials-search" placeholder="Search materials...">
+                    <select id="material-category" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="creatures">Creatures</option>
+                        <option value="monsters">Monster Parts</option>
+                        <option value="ores">Ores & Gems</option>
+                        <option value="plants">Plants & Food</option>
+                        <option value="equipment">Equipment</option>
+                    </select>
+                </div>
+                
+                <div class="materials-grid" id="materials-grid">
+                    <!-- Materials will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hyrule Companion</h3>
+                    <p>The ultimate companion for your Tears of the Kingdom adventure.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#fuse">Fuse Calculator</a></li>
+                        <li><a href="#shrines">Shrine Tracker</a></li>
+                        <li><a href="#builds">Build Gallery</a></li>
+                        <li><a href="#recipes">Recipes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">Submit a Build</a></li>
+                        <li><a href="#">Report Bug</a></li>
+                        <li><a href="#">Suggest Feature</a></li>
+                        <li><a href="#">Discord Server</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hyrule Companion. Fan-made project. Nintendo, The Legend of Zelda, and Tears of the Kingdom are trademarks of Nintendo Co., Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Build Submit Modal -->
+    <div id="submit-build-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submit Your Build</h3>
+                <span class="close" onclick="closeSubmitBuild()">&times;</span>
+            </div>
+            <form id="build-submit-form" class="modal-form">
+                <div class="form-group">
+                    <label for="build-name">Build Name</label>
+                    <input type="text" id="build-name" placeholder="Enter build name..." required>
+                </div>
+                <div class="form-group">
+                    <label for="build-category">Category</label>
+                    <select id="build-category" required>
+                        <option value="">Select category...</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="weapons">Weapons</option>
+                        <option value="contraptions">Contraptions</option>
+                        <option value="art">Art & Decoration</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="build-description">Description</label>
+                    <textarea id="build-description" placeholder="Describe your build..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="build-materials">Materials Needed</label>
+                    <textarea id="build-materials" placeholder="List required materials..."></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeSubmitBuild()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Build</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
